@@ -11,7 +11,7 @@ export function HomePage() {
   const { products,restaurants, user } = useMock();
   const [activeCategory, setActiveCategory] = useState("All");
   
-  const categories = ["All", "Burger", "Pizza", "Sushi", "Salad", "Dessert", "Drinks"];
+  const categories = ["All", "Indian", "South Indian", "Burger", "Pizza", "Snacks", "Drinks"];
   
   const filteredProducts = activeCategory === "All" 
     ? products 
@@ -135,7 +135,7 @@ export function CartPage() {
   const { cart, updateCartQuantity, removeFromCart, clearCart } = useMock();
   
   const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const deliveryFee = 2.99;
+  const deliveryFee = 40;
   const total = subtotal + deliveryFee;
 
   return (
@@ -180,7 +180,7 @@ export function CartPage() {
                     </button>
                   </div>
                   <div className="flex justify-between items-end">
-                    <span className="font-bold text-primary">${(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="font-bold text-primary">₹{(item.price * item.quantity).toFixed(0)}</span>
                     <div className="flex items-center gap-3 bg-gray-50 rounded-lg p-1">
                       <button 
                         onClick={() => updateCartQuantity(item.id, -1)}
@@ -205,15 +205,15 @@ export function CartPage() {
           <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100 space-y-3">
             <div className="flex justify-between text-gray-500 text-sm">
               <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>₹{subtotal.toFixed(0)}</span>
             </div>
             <div className="flex justify-between text-gray-500 text-sm">
               <span>Delivery Fee</span>
-              <span>${deliveryFee.toFixed(2)}</span>
+              <span>₹{deliveryFee.toFixed(0)}</span>
             </div>
             <div className="border-t border-gray-100 pt-3 flex justify-between font-bold text-lg">
               <span>Total</span>
-              <span>${total.toFixed(2)}</span>
+              <span>₹{total.toFixed(0)}</span>
             </div>
           </div>
 

@@ -163,7 +163,7 @@ export function AdminFood() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label>Price ($)</Label>
+                  <Label>Price (₹)</Label>
                   <Input name="price" type="number" step="0.01" required />
                 </div>
                 <div>
@@ -204,7 +204,7 @@ export function AdminFood() {
             <div className="p-4">
               <div className="flex justify-between items-start mb-2">
                 <h3 className="font-bold line-clamp-1">{product.name}</h3>
-                <span className="font-bold text-primary">${product.price}</span>
+                <span className="font-bold text-primary">₹{product.price}</span>
               </div>
               <p className="text-gray-500 text-xs line-clamp-2">{product.description}</p>
             </div>

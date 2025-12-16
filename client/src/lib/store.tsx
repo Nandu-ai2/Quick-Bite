@@ -3,6 +3,11 @@ import burgerImg from "@assets/generated_images/delicious_burger_promo.png";
 import pizzaImg from "@assets/generated_images/fresh_pizza_promo.png";
 import saladImg from "@assets/generated_images/healthy_salad_promo.png";
 import sushiImg from "@assets/generated_images/sushi_platter_promo.png";
+import biryaniImg from "@assets/generated_images/chicken_biryani_promo.png";
+import butterChickenImg from "@assets/generated_images/butter_chicken_promo.png";
+import dosaImg from "@assets/generated_images/masala_dosa_promo.png";
+import samosaImg from "@assets/generated_images/samosa_platter_promo.png";
+import paneerImg from "@assets/generated_images/paneer_tikka_promo.png";
 
 // Types
 export type UserRole = "admin" | "customer";
@@ -70,8 +75,8 @@ const INITIAL_RESTAURANTS: Restaurant[] = [
     image: burgerImg,
     rating: 4.5,
     deliveryTime: "25-30 min",
-    minOrder: 10,
-    address: "123 Main St, New York"
+    minOrder: 200,
+    address: "123 Main St, Mumbai"
   },
   {
     id: "r2",
@@ -79,26 +84,35 @@ const INITIAL_RESTAURANTS: Restaurant[] = [
     image: pizzaImg,
     rating: 4.2,
     deliveryTime: "30-40 min",
-    minOrder: 15,
-    address: "456 Broadway, New York"
+    minOrder: 300,
+    address: "456 Broadway, Delhi"
   },
   {
     id: "r3",
-    name: "Healthy Eats",
-    image: saladImg,
+    name: "Royal Biryani House",
+    image: biryaniImg,
     rating: 4.8,
-    deliveryTime: "20-25 min",
-    minOrder: 12,
-    address: "789 Park Ave, New York"
+    deliveryTime: "35-45 min",
+    minOrder: 250,
+    address: "789 Park Ave, Hyderabad"
   },
   {
     id: "r4",
-    name: "Sushi Master",
-    image: sushiImg,
-    rating: 4.9,
-    deliveryTime: "40-50 min",
-    minOrder: 20,
-    address: "321 5th Ave, New York"
+    name: "Spice Garden",
+    image: butterChickenImg,
+    rating: 4.7,
+    deliveryTime: "30-40 min",
+    minOrder: 400,
+    address: "321 5th Ave, Bangalore"
+  },
+  {
+    id: "r5",
+    name: "South Indian Tiffin",
+    image: dosaImg,
+    rating: 4.6,
+    deliveryTime: "20-30 min",
+    minOrder: 150,
+    address: "15 Temple St, Chennai"
   }
 ];
 
@@ -107,7 +121,7 @@ const INITIAL_PRODUCTS: Product[] = [
     id: "p1",
     name: "Classic Cheeseburger",
     description: "Juicy beef patty with cheddar cheese, lettuce, tomato, and special sauce.",
-    price: 8.99,
+    price: 199,
     image: burgerImg,
     category: "Burger",
     restaurantId: "r1",
@@ -118,7 +132,7 @@ const INITIAL_PRODUCTS: Product[] = [
     id: "p2",
     name: "Pepperoni Feast",
     description: "Classic pepperoni pizza with mozzarella cheese and tomato sauce.",
-    price: 14.99,
+    price: 399,
     image: pizzaImg,
     category: "Pizza",
     restaurantId: "r2",
@@ -127,25 +141,58 @@ const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: "p3",
-    name: "Greek Salad",
-    description: "Fresh cucumbers, tomatoes, olives, and feta cheese with olive oil dressing.",
-    price: 9.99,
-    image: saladImg,
-    category: "Salad",
+    name: "Hyderabadi Chicken Biryani",
+    description: "Aromatic basmati rice cooked with tender chicken and authentic spices.",
+    price: 350,
+    image: biryaniImg,
+    category: "Indian",
     restaurantId: "r3",
-    rating: 4.7,
-    deliveryTime: "20 min"
+    rating: 4.9,
+    deliveryTime: "40 min"
   },
   {
     id: "p4",
-    name: "Sushi Platter",
-    description: "Assorted sushi rolls including salmon, tuna, and california rolls.",
-    price: 24.99,
-    image: sushiImg,
-    category: "Sushi",
+    name: "Butter Chicken & Naan",
+    description: "Creamy tomato curry with tender chicken pieces, served with garlic naan.",
+    price: 450,
+    image: butterChickenImg,
+    category: "Indian",
     restaurantId: "r4",
-    rating: 4.9,
-    deliveryTime: "45 min"
+    rating: 4.8,
+    deliveryTime: "35 min"
+  },
+  {
+    id: "p5",
+    name: "Masala Dosa",
+    description: "Crispy rice crepe filled with spiced potato mix, served with chutney and sambar.",
+    price: 120,
+    image: dosaImg,
+    category: "South Indian",
+    restaurantId: "r5",
+    rating: 4.7,
+    deliveryTime: "25 min"
+  },
+  {
+    id: "p6",
+    name: "Samosa Platter",
+    description: "Crispy golden pastries filled with spiced potatoes and peas.",
+    price: 80,
+    image: samosaImg,
+    category: "Snacks",
+    restaurantId: "r5",
+    rating: 4.6,
+    deliveryTime: "20 min"
+  },
+  {
+    id: "p7",
+    name: "Paneer Tikka",
+    description: "Marinated cottage cheese cubes grilled to perfection with veggies.",
+    price: 280,
+    image: paneerImg,
+    category: "Indian",
+    restaurantId: "r4",
+    rating: 4.5,
+    deliveryTime: "30 min"
   }
 ];
 

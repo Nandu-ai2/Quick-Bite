@@ -57,7 +57,7 @@ export function FoodCard({ product }: { product: Product }) {
         </div>
         
         <div className="flex justify-between items-center mt-2">
-          <span className="font-bold text-primary">${product.price.toFixed(2)}</span>
+          <span className="font-bold text-primary">₹{product.price.toFixed(0)}</span>
           <motion.button 
             whileTap={{ scale: 0.9 }}
             onClick={(e) => {
