@@ -114,99 +114,133 @@ export function AdminUsers() {
 }
 
 export function AdminFood() {
-  const { products, deleteProduct, addProduct, restaurants } = useMock();
+  const [products, setProducts] = useState<any[]>([]);
   const [isAdding, setIsAdding] = useState(false);
-  
-  const handleSubmit = (e: React.FormEvent) => {
+
+  const API_URL = "http://localhost:5000";
+
+  // Fetch food from backend
+  const fetchFoods = async () => {
+    try {
+      const res = await fetch(`${API_URL}/api/food`);
+      const data = await res.json();
+      setProducts(data);
+    } catch (err) {
+      console.error("Failed to load foods", err);
+    }
+  };
+
+  React.useEffect(() => {
+    fetchFoods();
+  }, []);
+
+  // Add food (admin)
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
-    
-    // In a real app we'd handle file upload properly
-    // Here we'll just pick a random image from our existing set if none provided
-    // or use a placeholder
-    
-    addProduct({
-      name: formData.get("name") as string,
-      description: formData.get("description") as string,
-      price: parseFloat(formData.get("price") as string),
-      category: formData.get("category") as string,
-      restaurantId: formData.get("restaurantId") as string,
-      deliveryTime: "30-40 min",
-      rating: 4.5,
-      image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=500" // Placeholder
-    });
-    setIsAdding(false);
+
+    const payload = {
+      name: formData.get("name"),
+      description: formData.get("description"),
+      price: Number(formData.get("price")),
+      category: formData.get("category"),
+      restaurantId: formData.get("restaurantId"),
+      image:
+        "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=500",
+    };
+
+    try {
+      await fetch(`${API_URL}/api/admin/food`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      setIsAdding(false);
+      fetchFoods();
+    } catch (err) {
+      console.error("Failed to add food", err);
+    }
   };
 
   return (
     <AdminLayout>
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold">Food Items</h2>
+
         <Dialog open={isAdding} onOpenChange={setIsAdding}>
           <DialogTrigger asChild>
             <Button className="bg-primary hover:bg-primary/90">
               <Plus size={18} className="mr-2" /> Add Food
             </Button>
           </DialogTrigger>
+
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Add New Food Item</DialogTitle>
             </DialogHeader>
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <Label>Food Name</Label>
                 <Input name="name" required />
               </div>
+
               <div>
                 <Label>Description</Label>
                 <Textarea name="description" required />
               </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label>Price (₹)</Label>
-                  <Input name="price" type="number" step="0.01" required />
+                  <Input name="price" type="number" required />
                 </div>
                 <div>
                   <Label>Category</Label>
                   <Input name="category" placeholder="Burger, Pizza..." required />
                 </div>
               </div>
+
               <div>
                 <Label>Restaurant</Label>
-                <select name="restaurantId" className="w-full rounded-md border border-input px-3 py-2 text-sm">
-                  {restaurants.map(r => (
-                    <option key={r.id} value={r.id}>{r.name}</option>
-                  ))}
-                </select>
+                <Input name="restaurantId" placeholder="Restaurant ID" required />
               </div>
-              <Button type="submit" className="w-full bg-primary">Save Product</Button>
+
+              <Button type="submit" className="w-full bg-primary">
+                Save Product
+              </Button>
             </form>
           </DialogContent>
         </Dialog>
       </div>
 
+      {/* FOOD GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {products.map((product) => (
-          <motion.div 
+        {products.map((product, index) => (
+          <motion.div
             layout
-            key={product.id}
-            className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 group"
+            key={index}
+            className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100"
           >
             <div className="h-40 relative overflow-hidden">
-              <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <button 
-                onClick={() => deleteProduct(product.id)}
-                className="absolute top-2 right-2 bg-white/90 p-2 rounded-full text-red-500 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
-              >
-                <Trash2 size={16} />
-              </button>
+              <img
+                src={product.image}
+                alt={product.name}
+                className="w-full h-full object-cover"
+              />
             </div>
+
             <div className="p-4">
               <div className="flex justify-between items-start mb-2">
-                <h3 className="font-bold line-clamp-1">{product.name}</h3>
-                <span className="font-bold text-primary">₹{product.price}</span>
+                <h3 className="font-bold">{product.name}</h3>
+                <span className="font-bold text-primary">
+                  ₹{product.price}
+                </span>
               </div>
-              <p className="text-gray-500 text-xs line-clamp-2">{product.description}</p>
+              <p className="text-gray-500 text-xs">
+                {product.description}
+              </p>
             </div>
           </motion.div>
         ))}
