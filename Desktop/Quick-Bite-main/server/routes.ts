@@ -1,64 +1,74 @@
-import { Express } from "express";
+import express, { type Express } from "express";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import type { Server } from "http";
 
-// In-memory data (PASS-LEVEL, no DB needed)
-const foods: any[] = [];
-const cart: any[] = [];
-const users: any[] = [];
+const router = express.Router();
+const JWT_SECRET = "quickbite_secret";
 
-export async function registerRoutes(_server: any, app: Express) {
+// In-memory users (OK for demo)
+const users: any[] = [
+  {
+    id: 1,
+    name: "Admin",
+    email: "admin@quickbite.com",
+    passwordHash: bcrypt.hashSync("Admin@123", 10),
+    role: "admin",
+  },
+];
 
-  // 🔍 Health check
-  app.get("/api/test", (_req, res) => {
-    res.json({ status: "API working" });
+// SIGNUP
+router.post("/signup", async (req, res) => {
+  const { name, email, password } = req.body;
+
+  const exists = users.find(u => u.email === email);
+  if (exists) {
+    return res.status(400).json({ message: "User already exists" });
+  }
+
+  const hash = await bcrypt.hash(password, 10);
+
+  users.push({
+    id: users.length + 1,
+    name,
+    email,
+    passwordHash: hash,
+    role: "user",
   });
 
-  // 👤 User Auth
-  app.post("/api/auth/register", (req, res) => {
-    users.push(req.body);
-    res.json({
-      message: "User registered successfully",
-      user: req.body,
-    });
-  });
+  res.json({ message: "Signup successful" });
+});
 
-  app.post("/api/auth/login", (_req, res) => {
-    res.json({
-      message: "Login successful",
-      token: "user-demo-token",
-    });
-  });
+// LOGIN
+router.post("/login", async (req, res) => {
+  const { email, password } = req.body;
 
-  // 🔐 Admin Login
-  app.post("/api/admin/login", (_req, res) => {
-    res.json({
-      message: "Admin login successful",
-      token: "admin-demo-token",
-    });
-  });
+  const user = users.find(u => u.email === email);
+  if (!user) {
+    return res.status(401).json({ message: "Invalid credentials" });
+  }
 
-  // 🍔 Food Management
-  app.post("/api/admin/food", (req, res) => {
-    foods.push(req.body);
-    res.json({
-      message: "Food added successfully",
-      foods,
-    });
-  });
+  const match = await bcrypt.compare(password, user.passwordHash);
+  if (!match) {
+    return res.status(401).json({ message: "Invalid credentials" });
+  }
 
-  app.get("/api/food", (_req, res) => {
-    res.json(foods);
-  });
+  const token = jwt.sign(
+    { id: user.id, role: user.role },
+    JWT_SECRET,
+    { expiresIn: "1d" }
+  );
 
-  // 🛒 Cart
-  app.post("/api/cart/add", (req, res) => {
-    cart.push(req.body);
-    res.json({
-      message: "Item added to cart",
-      cart,
-    });
+  res.json({
+    token,
+    role: user.role,
+    name: user.name,
   });
+});
 
-  app.get("/api/cart", (_req, res) => {
-    res.json(cart);
-  });
+export default router;
+
+export async function registerRoutes(_server: Server, app: Express) {
+  // Mount API routes under /api
+  app.use("/api", router);
 }
